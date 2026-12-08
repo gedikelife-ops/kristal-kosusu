@@ -1,8 +1,3 @@
-Get-Content : Cannot find path 'outputs\kristal-kosusu-site\robots.txt' because it does not exist.
-At line:2 char:1
-+ Get-Content -LiteralPath 'outputs\kristal-kosusu-site\robots.txt' -Ra ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (outputs\kristal-kosusu-site\robots.txt:String) [Get-Content], ItemNotFo 
-   undException
-    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
- 
+User-agent: *
+Allow: /
+Sitemap: https://gedikelife-ops.github.io/kristal-kosusu/sitemap.xml
