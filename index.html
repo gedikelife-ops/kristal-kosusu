@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Kristal KoÅŸusu: Neon Raylar | Ãœcretsiz 3D KoÅŸu Oyunu</title>
-<meta name="description" content="Neon ÅŸehirde Ã¼Ã§ ÅŸerit arasÄ±nda koÅŸ, kasalardan kaÃ§, engellerin Ã¼zerinden zÄ±pla ve altlarÄ±ndan kay. Kristal KoÅŸusu Ã¼cretsiz tarayÄ±cÄ± oyunu.">
+<title>Kristal Koşusu: Neon Raylar | Ücretsiz 3D Koşu Oyunu</title>
+<meta name="description" content="Neon şehirde üç şerit arasında koş, kasalardan kaç, engellerin üzerinden zıpla ve altlarından kay. Kristal Koşusu ücretsiz tarayıcı oyunu.">
 <meta name="theme-color" content="#07101e">
 <link rel="canonical" href="https://gedikelife-ops.github.io/kristal-kosusu/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gedikelife-ops.github.io/kristal-kosusu/">
-<meta property="og:title" content="Kristal KoÅŸusu: Neon Raylar">
-<meta property="og:description" content="Neon ÅŸehirde koÅŸ, kristalleri topla ve engelleri aÅŸ. Hemen Ã¼cretsiz oyna.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Kristal KoÅŸusu: Neon Raylar","description":"Neon ÅŸehirde Ã¼Ã§ ÅŸerit arasÄ±nda koÅŸup kristal topladÄ±ÄŸÄ±n Ã¼cretsiz tarayÄ±cÄ± oyunu.","genre":["Arcade","Endless runner"],"gamePlatform":"Web browser","inLanguage":"tr"}</script>
+<meta property="og:title" content="Kristal Koşusu: Neon Raylar">
+<meta property="og:description" content="Neon şehirde koş, kristalleri topla ve engelleri aş. Hemen ücretsiz oyna.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Kristal Koşusu: Neon Raylar","description":"Neon şehirde üç şerit arasında koşup kristal topladığın ücretsiz tarayıcı oyunu.","genre":["Arcade","Endless runner"],"gamePlatform":"Web browser","inLanguage":"tr"}</script>
 <style>
 :root{color-scheme:dark;--cyan:#6ff7ff;--pink:#ff58b2;--gold:#ffd166}
 *{box-sizing:border-box}
@@ -44,29 +44,29 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="Kristal KoÅŸusu oyun alanÄ±"></canvas>
+<canvas id="game" aria-label="Kristal Koşusu oyun alanı"></canvas>
 <header class="topbar">
-  <div class="brand">âœ¦ NEON RAYLAR<span>KRÄ°STAL KOÅUSU</span></div>
+  <div class="brand">✦ NEON RAYLAR<span>KRİSTAL KOŞUSU</span></div>
   <div class="hud">
-    <div class="stat"><small>KRÄ°STALLER</small><strong id="gemCount">0</strong></div>
+    <div class="stat"><small>KRİSTALLER</small><strong id="gemCount">0</strong></div>
     <div class="stat"><small>MESAFE</small><strong id="distance">0 m</strong></div>
-    <div class="stat"><small>CAN</small><strong id="lives" class="lives">â™¥ â™¥ â™¥</strong></div>
+    <div class="stat"><small>CAN</small><strong id="lives" class="lives">♥ ♥ ♥</strong></div>
   </div>
 </header>
-<div class="bottomhint">â† â†’ / A D ÅŸerit deÄŸiÅŸtir Â· BoÅŸluk / â†‘ zÄ±pla Â· â†“ kay Â· Kristalleri kap!</div>
+<div class="bottomhint">← → / A D şerit değiştir · Boşluk / ↑ zıpla · ↓ kay · Kristalleri kap!</div>
 <div class="mobile-controls" aria-label="Dokunmatik oyun kontrolleri">
-  <button type="button" data-action="left" aria-label="Sola geÃ§">â—€</button>
-  <button type="button" class="jump" data-action="jump" aria-label="ZÄ±pla">â¬†</button>
-  <button type="button" class="slide" data-action="slide" aria-label="Kay">â¬‡</button>
-  <button type="button" data-action="right" aria-label="SaÄŸa geÃ§">â–¶</button>
+  <button type="button" data-action="left" aria-label="Sola geç">◀</button>
+  <button type="button" class="jump" data-action="jump" aria-label="Zıpla">⬆</button>
+  <button type="button" class="slide" data-action="slide" aria-label="Kay">⬇</button>
+  <button type="button" data-action="right" aria-label="Sağa geç">▶</button>
 </div>
 <div class="overlay" id="overlay">
   <section class="card">
-    <div class="eyebrow">âœ¦ NEON ÅEHÄ°RDE KOÅU âœ¦</div>
-    <h1 id="panelTitle">Kristal KoÅŸusu</h1>
-    <p id="panelText">ÃœÃ§ ÅŸeritte koÅŸ, kristalleri topla ve Ã¶nÃ¼ne Ã§Ä±kan engelleri aÅŸ. Ne kadar uzaÄŸa gidebilirsin?</p>
-    <p class="how">â† â†’ veya A / D: ÅŸerit deÄŸiÅŸtir<br>BoÅŸluk / â†‘: zÄ±pla &nbsp; Â· &nbsp; â†“: engelin altÄ±ndan kay<br>Telefonda kaydÄ±r veya alttaki tuÅŸlarÄ± kullan</p>
-    <button id="start" class="action" type="button">KOÅUYA BAÅLA</button>
+    <div class="eyebrow">✦ NEON ŞEHİRDE KOŞU ✦</div>
+    <h1 id="panelTitle">Kristal Koşusu</h1>
+    <p id="panelText">Üç şeritte koş, kristalleri topla ve önüne çıkan engelleri aş. Ne kadar uzağa gidebilirsin?</p>
+    <p class="how">← → veya A / D: şerit değiştir<br>Boşluk / ↑: zıpla &nbsp; · &nbsp; ↓: engelin altından kay<br>Telefonda kaydır veya alttaki tuşları kullan</p>
+    <button id="start" class="action" type="button">KOŞUYA BAŞLA</button>
   </section>
 </div>
 <script>
@@ -214,7 +214,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   function updateHud(){
     gemEl.textContent=String(score);
     distanceEl.textContent=Math.floor(runDistance)+" m";
-    livesEl.textContent=(lives>0?"â™¥ ".repeat(lives):"")+(lives<3?"â™¡ ".repeat(3-lives):"");
+    livesEl.textContent=(lives>0?"♥ ".repeat(lives):"")+(lives<3?"♡ ".repeat(3-lives):"");
   }
   function chooseLane(except){
     var choices=[-1,0,1].filter(function(x){return x!==except});
@@ -250,9 +250,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   function finish(){
     playing=false;
     try{if(runDistance>best){best=Math.floor(runDistance);localStorage.setItem("kristalKosusuBest",String(best))}}catch(e){}
-    document.getElementById("panelTitle").textContent="KoÅŸu bitti!";
-    document.getElementById("panelText").textContent=""+Math.floor(runDistance)+" metre koÅŸtun ve "+score+" kristal topladÄ±n. Rekorun "+best+" metre!";
-    startButton.textContent="YENÄ°DEN KOÅ";
+    document.getElementById("panelTitle").textContent="Koşu bitti!";
+    document.getElementById("panelText").textContent=""+Math.floor(runDistance)+" metre koştun ve "+score+" kristal topladın. Rekorun "+best+" metre!";
+    startButton.textContent="YENİDEN KOŞ";
     overlay.style.display="grid";
   }
   function frame(now){
@@ -302,4 +302,3 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </script>
 </body>
 </html>
-
