@@ -1,8 +1,6 @@
-Get-Content : Cannot find path 'outputs\kristal-kosusu-site\sitemap.xml' because it does not exist.
-At line:2 char:1
-+ Get-Content -LiteralPath 'outputs\kristal-kosusu-site\sitemap.xml' -R ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (outputs\kristal-kosusu-site\sitemap.xml:String) [Get-Content], ItemNotF 
-   oundException
-    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
- 
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://gedikelife-ops.github.io/kristal-kosusu/</loc>
+  </url>
+</urlset>
